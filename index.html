@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Kitob</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="reader-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">PDF dan ovozli kitob</p>
+            <h1 id="app-title">Audio Kitob</h1>
+          </div>
+        </div>
+
+        <label class="upload-box" for="pdf-file" id="drop-zone">
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf" />
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5M5 15v3.5A2.5 2.5 0 0 0 7.5 21h9A2.5 2.5 0 0 0 19 18.5V15" />
+            </svg>
+          </span>
+          <strong>PDF kitobni yuklang</strong>
+          <small>Faylni tanlang yoki shu joyga tashlang</small>
+        </label>
+
+        <div class="book-card" aria-live="polite">
+          <div>
+            <p class="label">Tanlangan kitob</p>
+            <h2 id="book-name">Hali PDF yuklanmagan</h2>
+          </div>
+          <div class="status-pill" id="status">Kutilmoqda</div>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-meta">
+            <span id="page-info">0 sahifa</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Ovozli o'qish boshqaruvlari">
+          <button class="primary" id="read-btn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+            O'qish
+          </button>
+          <button id="pause-btn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+            Pauza
+          </button>
+          <button id="stop-btn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z" /></svg>
+            To'xtatish
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            <span>Ovoz</span>
+            <select id="voice-select"></select>
+          </label>
+          <label>
+            <span>Tezlik <b id="rate-value">1.0x</b></span>
+            <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1" />
+          </label>
+          <label>
+            <span>Ohang <b id="pitch-value">1.0</b></span>
+            <input id="pitch" type="range" min="0.7" max="1.4" step="0.1" value="1" />
+          </label>
+        </div>
+      </section>
+
+      <aside class="text-panel" aria-labelledby="preview-title">
+        <div class="preview-head">
+          <div>
+            <p class="eyebrow">Ajratilgan matn</p>
+            <h2 id="preview-title">Kitob matni</h2>
+          </div>
+          <button id="clear-btn" type="button" disabled>Tozalash</button>
+        </div>
+        <textarea
+          id="book-text"
+          spellcheck="false"
+          placeholder="PDF yuklangandan keyin kitob matni shu yerda ko'rinadi. Kerak bo'lsa matnni tahrirlab, keyin o'qishni boshlashingiz mumkin."
+        ></textarea>
+      </aside>
+    </main>
+  </body>
+</html>
